@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashuu 💞 Love Letters</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Poppins',sans-serif;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.page.active{display:flex;}
+
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:50px;
+  color:#e6005c;
+  margin-bottom:15px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 5px #ff5c8a}
+  to{text-shadow:0 0 20px #ff004c}
+}
+
+.letter{
+  background:rgba(255,255,255,0.93);
+  padding:25px;
+  border-radius:20px;
+  max-width:360px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.25);
+  animation:letterIn 1s ease;
+}
+
+@keyframes letterIn{
+  from{transform:translateY(60px) scale(0.9);opacity:0}
+  to{transform:none;opacity:1}
+}
+
+.text{
+  font-size:16px;
+  color:#333;
+  margin-top:10px;
+}
+
+.btn{
+  margin-top:20px;
+  padding:10px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d79;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.07)}
+
+.heart{
+  position:absolute;
+  animation:float 6s linear infinite;
+  opacity:.6;
+}
+@keyframes float{
+  from{transform:translateY(110vh)}
+  to{transform:translateY(-10vh)}
+}
+
+/* GAME */
+#game{
+  width:320px;
+  height:450px;
+  position:relative;
+}
+#target{
+  position:absolute;
+  top:40px;
+  left:120px;
+  font-size:80px;
+  animation:pulse 1.3s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+#arrow{
+  position:absolute;
+  bottom:40px;
+  left:140px;
+  font-size:50px;
+}
+#bow{
+  position:absolute;
+  bottom:10px;
+  left:120px;
+  font-size:60px;
+}
+
+/* Ring box */
+#box{
+  width:170px;
+  height:120px;
+  background:linear-gradient(#222,#000);
+  border-radius:0 0 22px 22px;
+  position:relative;
+  cursor:pointer;
+}
+#lid{
+  width:170px;
+  height:80px;
+  background:linear-gradient(#333,#111);
+  position:absolute;
+  top:-80px;
+  border-radius:22px 22px 0 0;
+  transform-origin:bottom;
+  transition:1s;
+}
+#ring{
+  font-size:55px;
+  opacity:0;
+  transition:1s;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/06/audio_6c8fdbd3d1.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div class="title">Ashuu 💞</div>
+  <div id="game">
+    <div id="target">❤️</div>
+    <div id="arrow">➶</div>
+    <div id="bow">🏹</div>
+  </div>
+  <button class="btn" onclick="shoot()">Arrow Chalao 💘</button>
+</div>
+
+<script>
+const letters=[
+"Ashuu 💞 tum meri zindagi ka sabse khoobsurat ehsaas ho…",
+"Tumhari muskurahat meri duniya roshan kar deti hai 💖",
+"Jab tum saath hoti ho, waqt ruk sa jata hai",
+"Ashuu 💞 tum meri har dua ka haseen jawab ho",
+"Tum meri aadat bhi ho aur mohabbat bhi",
+"Mujhe sirf tum chahiye, har kahani me",
+"Ashuu 💞 tum meri zindagi ka sukoon ho",
+"Tumhare bina sab adhoora lagta hai"
+];
+
+let cur=1;
+function next(){
+  document.getElementById("p"+cur).classList.remove("active");
+  cur++;
+  document.getElementById("p"+cur).classList.add("active");
+}
+
+letters.forEach((l,i)=>{
+document.write(`
+<div class="page" id="p${i+2}">
+  <div class="letter">
+    <div class="title">Love Letter 💌</div>
+    <div class="text">${l}</div>
+    <button class="btn" onclick="next()">Agla Letter 💖</button>
+  </div>
+</div>
+`);
+});
+
+let arrow=document.getElementById("arrow");
+let music=document.getElementById("music");
+
+function shoot(){
+  music.play();
+  let pos=40;
+  let hit=false;
+  let fly=setInterval(()=>{
+    pos+=12;
+    arrow.style.bottom=pos+"px";
+    if(pos>260 && pos<300){hit=true}
+    if(pos>330){
+      clearInterval(fly);
+      setTimeout(()=>next(),600);
+    }
+  },16);
+}
+</script>
+
+<!-- FINAL -->
+<div class="page" id="p10">
+  <div class="letter">
+    <div class="title">Ashuu 💍</div>
+    <div id="box" onclick="openBox()">
+      <div id="lid"></div>
+    </div>
+    <div id="ring">💍</div>
+    <div class="text" id="finalText"></div>
+    <button class="btn" id="acceptBtn" style="display:none" onclick="accept()">Accept 💖</button>
+  </div>
+</div>
+
+<script>
+function openBox(){
+  lid.style.transform="rotateX(120deg)";
+  ring.style.opacity=1;
+  finalText.innerHTML="Ashuu 💞 kya tum meri zindagi hamesha ke liye banogi?";
+  acceptBtn.style.display="inline-block";
+}
+
+function accept(){
+  finalText.innerHTML="<b>I Love You Ashuu 💞</b><br>Tum meri duniya ho 💖";
+}
+</script>
+
+</body>
+</html>
